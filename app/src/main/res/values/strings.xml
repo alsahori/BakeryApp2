@@ -1,0 +1,115 @@
+<resources>
+
+    //ICED Drinks
+    <string name="app_name">BakeryApp2</string>
+    <string name="Items1">Iced Mocha</string>
+    <string name="Items2">Cinnamon toast crunch</string>
+    <string name="Items3">Matcha Latte</string>
+    <string name="Items4">Shaken Espresso</string>
+    <string name="Items5">Pumpkin Spice</string>
+    <string name="Items6">Signature Drink</string>
+    //HOT DRINKS
+    <string name="Items7">Cappuccino</string>
+    <string name="Items8">Hot Peppermint Coco</string>
+    <string name="Items9">Hot Coffee</string>
+    <string name="Items10">Hot Tea</string>
+    <string name="Items11">Hot Chai</string>
+    <string name="Items12">Hot Pumpkin Spice </string>
+    <string name="Items13">Hot Chocolate</string>
+
+    //FAMOUS COOKIES
+    <string name="Items14">Chocolate Fudge Cookie</string>
+    <string name="Items15">Red Velvet Cookie</string>
+    <string name="Items16">Birthday Cake Cookie</string>
+    <string name="Items17">Chocolate Chip Cookie</string>
+    <string name="Items18">Oatmeal Raisin Cookie</string>
+    <string name="Items19">M and Ms Cookie</string>
+    <string name="Items20">Brookie Cookie</string>
+    <string name="Items21">Sugar Cookie</string>
+
+
+    //POPULAR CAKES
+    <string name="Items22">Very Berry Cake</string>
+    <string name="Items23">Confetti Cake</string>
+    <string name="Items24">Blueberry Cake</string>
+    <string name="Items25">Chocolate Fudge Cake</string>
+    <string name="Items26">Red Velvet Cake</string>
+    <string name="Items27">Carrot Cake</string>
+    <string name="Items28">Crepe Cake</string>
+    <string name="Items29">Lava Cake</string>
+
+    //REFRESHERS
+    <string name="Items30">Berries Refresher</string>
+    <string name="Items31">Dragon Fruit Refresher</string>
+    <string name="Items32">Lemonade Refresher</string>
+    <string name="Items33">Watermelon Refresher</string>
+    <string name="Items34">Strawberry Acai Refresher</string>
+    <string name="Items35">Cranberry Refresher</string>
+    <string name="Items36">Pineapple Refresher</string>
+    <string name="Items37">Iced Tea Refresher</string>
+
+    //MUFFINS
+    <string name="Items38">Chocolate Fudge Muffin</string>
+    <string name="Items39">Strawberry Shortcake Muffin</string>
+    <string name="Items40">Vanilla Muffin</string>
+    <string name="Items41">Chocolate Chip Muffin</string>
+    <string name="Items42">Blueberry Muffin</string>
+    <string name="Items43">Pumpkin Muffin</string>
+    <string name="Items44">Banana Muffin</string>
+
+
+    //CAKE POPS
+    <string name="Items45">Cookies and Cream Cake Pop</string>
+    <string name="Items46">Peppermint Cake Pop</string>
+    <string name="Items47">Strawberry Cake Pop</string>
+    <string name="Items48">Chocolate Fudge Cake Pop</string>
+    <string name="Items49">Red Velvet Cake Pop</string>
+    <string name="Items50">Vanilla Cake Pop</string>
+    <string name="Items51">Sprinkles Cake Pop</string>
+    <string name="Items52">Peanut Butter Cake Pop</string>
+
+    //DONUTS
+    <string name="Items53">Strawberry Donut</string>
+    <string name="Items54">Biscoff Donut</string>
+    <string name="Items55">Chocolate Donut</string>
+    <string name="Items56">French Cruller Donut</string>
+    <string name="Items57">Sugar Donut</string>
+    <string name="Items58">Blueberry Donut</string>
+    <string name="Items59">Oreo Donut</string>
+    <string name="Items60">Mochi Donut</string>
+
+
+    //ACAI BOWLS
+    <string name="Items61">Island Bowl</string>
+    <string name="Items62">Summer Blossom Bowl</string>
+    <string name="Items63">Fruity Bowl</string>
+    <string name="Items64">Ocean Breeze Bowl</string>
+    <string name="Items65">Protein Bowl</string>
+    <string name="Items66">American Bowl</string>
+    <string name="Items67">Spring Bowl</string>
+    <string name="Items68">Energy Bowl</string>
+
+    //BREAD
+    <string name="Items69">Sourdough Bread</string>
+    <string name="Items70">Whole Wheat Bread</string>
+    <string name="Items71">Pita Bread</string>
+    <string name="Items72">Italian Bread</string>
+    <string name="Items73">Toast Bread</string>
+    <string name="Items74">Milk Bread</string>
+    <string name="Items75">Chocolate Bread</string>
+    <string name="Items76">Oats Bread</string>
+
+    //Home screen categories
+    <string name="home_item1">Hot Drinks</string>
+    <string name="home_item2">Famous Cookies</string>
+    <string name="home_item3">Popular Cake</string>
+    <string name="home_item4">Refreshers</string>
+    <string name="home_item5">Muffins</string>
+    <string name="home_item6">Cake Pops</string>
+    <string name="home_item7">Donuts</string>
+    <string name="home_item8">Acai Bowl</string>
+    <string name="home_item9">Iced Drinks</string>
+    <string name="home_item10">Fresh Bread</string>
+
+
+</resources>

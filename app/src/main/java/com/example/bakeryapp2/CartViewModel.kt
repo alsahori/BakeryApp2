@@ -11,3 +11,11 @@ val cartItems: StateFlow<List<Items>> = _cartItems
 fun addToCart(item: Items){
     _cartItems.value = _cartItems.value + item
 }}
+
+
+//private fun getBakeryPhotos() {
+//    viewModelScope.launch {
+//        val listResult = BakeryApi.retrofitService.getPhotos()
+//        mars
+//    }
+//}

@@ -2,6 +2,9 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+//    id("com.google.devtools.ksp") version "2.1.0-1.0.29"
+    //id("com.android.application") - already implemented
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -58,4 +61,43 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+
+    // Retrofit - not used except for in retrofit (in viewmodel?) but that was not used
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    // Retrofit with Scalar Converter
+    implementation("com.squareup.retrofit2:converter-scalars:2.9.0")
+
+//    //used from Rooms (week 12) to create database table
+//    implementation("androidx.room:room-runtime:2.7.1")
+//    ksp("androidx.room:room-compiler:2.7.1")
+//    implementation("androidx.room:room-ktx:2.7.1")
+
+//    //to use supabase database
+    implementation("io.github.jan-tennert.supabase:postgrest-kt:0.7.6")
+    //to use ktor
+    implementation("io.ktor:ktor-client-cio:2.3.3")
+
+    //using Auth0 api
+    //implementation("com.auth0.android:auth0:3.11.0")
+
+    //Firebase Google
+    // Import the Firebase BoM
+    implementation(platform("com.google.firebase:firebase-bom:34.7.0"))
+    // TODO: Add the dependencies for Firebase products you want to use
+    // When using the BoM, don't specify versions in Firebase dependencies
+    implementation("com.google.firebase:firebase-analytics")
+    // Add the dependencies for any other desired Firebase products
+    // https://firebase.google.com/docs/android/setup#available-libraries
+
+    //Firebase Email/Password
+    dependencies {
+        // Import the BoM for the Firebase platform
+        implementation(platform("com.google.firebase:firebase-bom:34.7.0"))
+
+        // Add the dependency for the Firebase Authentication library
+        // When using the BoM, you don't specify versions in Firebase library dependencies
+        implementation("com.google.firebase:firebase-auth")
+    }
+
+
 }

@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "192691953462",
+    "project_id": "bakery-app2",
+    "storage_bucket": "bakery-app2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:192691953462:android:034f91a555e5bb54b61d97",
+        "android_client_info": {
+          "package_name": "com.example.bakeryapp2"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "192691953462-p2eutdhqfvk36c1snia8nnog2jm0e8d2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCZjknpGQuXmX1NRwEn4NrVjyx080EU-S4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "192691953462-p2eutdhqfvk36c1snia8nnog2jm0e8d2.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

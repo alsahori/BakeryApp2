@@ -1,6 +1,5 @@
 package com.example.bakeryapp2
 
-import com.example.bakeryapp2.R
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -19,7 +18,6 @@ import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -49,8 +47,6 @@ import com.example.bakeryapp2.ui.theme.BakeryApp2Theme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.TextField
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.navigation.compose.NavHost
@@ -65,14 +61,11 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
-import java.nio.file.WatchEvent
 import android.net.Uri
-import android.widget.Button
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.lazy.LazyColumn
@@ -85,21 +78,59 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.runtime.remember
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextDecoration
+import com.example.bakeryapp2.AuthoScreen
+import com.google.firebase.auth.FirebaseAuth
 
-
+//import io.github.jan.supabase.createSupabaseClient
+private const val TAG = "MainActivity"
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Log.d(TAG, "onCreate Called")
         enableEdgeToEdge()
         setContent {
             BakeryApp2Theme {
                 MainScreen()
             }
         }
+    }
+
+    //logging purpose
+    override fun onStart() {
+        super.onStart()
+        Log.d(TAG, "onStart Called")
+
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Log.d(TAG, "onResume Called")
+
+    }
+
+    override fun onRestart() {
+        super.onRestart()
+        Log.d(TAG, "onRestart Called")
+
+    }
+
+    override fun onPause() {
+        super.onPause()
+        Log.d(TAG, "onPause Called")
+
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        Log.d(TAG, "onDestroy Called")
+
     }
 }
 
@@ -122,12 +153,21 @@ fun BakeryApp2() {
     }
 }
 
+//getting client for supabase database - not used
+//private fun gettingClient() {
+//    val client = createSupabaseClient(
+//        supabaseUrl = "https://vadbusuupgqfrkuwlqfo.supabase.co",
+//        supabaseKey = "sb_publishable_BpQlrP2aXoRVyjbDUSp6kA_tZ0gUwH_"
+//
+//        )
+//}
+
 @Composable
 fun MainScreen() {
     val navController = rememberNavController()
     var cartItems by rememberSaveable { mutableStateOf(listOf<Items>()) }
 
-
+    //nav bar tabs
     val items = listOf(
         BottomNavItem.Home,
         BottomNavItem.Menu,
@@ -135,6 +175,7 @@ fun MainScreen() {
     )
 
     Scaffold(
+        //Navigation Bar
         bottomBar = {
             NavigationBar(containerColor = Color(0xFFE0BBE4)
             ) {
@@ -165,6 +206,7 @@ fun MainScreen() {
             }
         }
     ) { innerPadding ->
+        //Routing
         NavHost(
             navController = navController,
             startDestination = BottomNavItem.Home.screenRoute,//first screen shown
@@ -178,7 +220,6 @@ fun MainScreen() {
                     navController = navController
                 )
             }
-
 
             //menu screen rout
             composable(BottomNavItem.Menu.screenRoute) {
@@ -197,12 +238,29 @@ fun MainScreen() {
                 )
             }
             //login screen route
-            composable("login"){
+            composable(AuthoScreen.Login.route){
                 LoginScreen (
-                    onLoginSuccess = {navController.navigate("checkout")})
+                   onLoginSuccess = {
+                       navController.navigate(AuthoScreen.Checkout.route){
+
+                       }
+                   },
+                    onSignUpClick = {navController.navigate(AuthoScreen.SignUp.route)}
+                )
             }
 
-            //item detail screen route, recieves itemName as argument
+            //Signup screen route
+            composable(AuthoScreen.SignUp.route){
+                SignUpScreen (
+                    onSignInSuccess = {navController.navigate(AuthoScreen.Checkout.route) {
+                        popUpTo(AuthoScreen.Login.route) { inclusive = true }
+                    }
+                    }
+                )
+            }
+
+
+            //item detail screen route, receives itemName as argument
             composable(
                 "itemDetail/{itemName}",
                 arguments = listOf(navArgument("itemName") { type = NavType.StringType })
@@ -224,7 +282,7 @@ fun MainScreen() {
                     navController = navController
                 )
             }
-            //category menu screen route, recieves category as argument
+            //category menu screen route, receives category as argument
             composable(
                 "categoryMenu/{category}",
                 arguments = listOf(navArgument("category") { type = NavType.StringType })
@@ -236,7 +294,7 @@ fun MainScreen() {
                     onAddToCart = { item -> cartItems = cartItems + item })
             }
             //checkout screen route
-            composable("checkout"){
+            composable(AuthoScreen.Checkout.route){
                     CheckoutScreen(cartItems=cartItems, navController=navController)
                 }
             //order confirmation screen
@@ -249,6 +307,7 @@ fun MainScreen() {
     }
 
 @Composable
+//Full Menu screen
 fun MenuScreen(
     onAddToCart: (Items) -> Unit,
     navController: NavHostController) {
@@ -353,6 +412,7 @@ fun MenuScreen(
     }
 }
 
+//Cart Screen
 @Composable
 fun CartScreen(
     cartItems: List<Items>,
@@ -450,7 +510,7 @@ fun CartScreen(
             )
 
             Button(
-                onClick= {navController.navigate("login")},
+                onClick= {navController.navigate("login")}, //change to AuthoScreen.Login.route
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top=16.dp),
@@ -461,12 +521,11 @@ fun CartScreen(
                 Text("checkout")
             }
 
-
-
         }
     }
 }
 
+//Homescreen
 @Composable
 fun HomeScreen(onViewMenuClick: () -> Unit, navController: NavHostController) {
     val homeItems = Datasource().loadHomeItems()
@@ -569,98 +628,105 @@ fun HomeScreen(onViewMenuClick: () -> Unit, navController: NavHostController) {
         }
 }
 
-    @Composable
-    fun ItemDetailScreen(item: Items, onAddToCart: (Items, Int) -> Unit, navController: NavHostController) {
-        var quantity by remember { mutableStateOf(1)}
+//Description Page
+@Composable
+fun ItemDetailScreen(item: Items,
+                     onAddToCart: (Items, Int) -> Unit,
+                     navController: NavHostController
+){
+    var quantity by remember { mutableStateOf(1)}
 
 
-        Column (modifier = Modifier.padding(16.dp)){
-            IconButton(onClick = { navController.popBackStack() }) {
-                Icon(
-                    imageVector = Icons.Filled.ArrowBack,
-                    contentDescription = "Back",
-                    tint = Color(0xFFBA55D3)
-                )
+    Column (modifier = Modifier.padding(16.dp)){
+        IconButton(onClick = { navController.popBackStack() }) {
+            Icon(
+                imageVector = Icons.Filled.ArrowBack,
+                contentDescription = "Back",
+                tint = Color(0xFFBA55D3)
+            )
+        }
+
+        Spacer(Modifier.height(8.dp))
+        //Title
+        Text(
+            text = LocalContext.current.getString(item.stringResourceId),
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+            fontStyle = FontStyle.Italic,
+            modifier = Modifier
+                .fillMaxWidth(),
+            textAlign = TextAlign.Center
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Image(
+
+            painter = painterResource(item.imageResourceId),
+            contentDescription = stringResource(item.stringResourceId),
+            modifier = Modifier.fillMaxWidth().height(250.dp)
+                .clip(RoundedCornerShape(16.dp)),
+            contentScale = ContentScale.Crop
+        )
+
+        Text(
+            text = "Price: $${item.price}",
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(top = 16.dp)
+        )
+
+        Text(
+            text = item.description,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(top = 8.dp)
+        )
+
+        Row(verticalAlignment = Alignment.CenterVertically)
+        {
+            Button(
+                onClick =  { if (quantity>1)quantity--},
+                modifier = Modifier.size(36.dp),
+                contentPadding = PaddingValues(0.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFFBA55D3))
+            )
+            {
+                Text("-")
             }
 
-            Spacer(Modifier.height(8.dp))
-
             Text(
-                text = LocalContext.current.getString(item.stringResourceId),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold,
-                fontStyle = FontStyle.Italic,
-                modifier = Modifier
-                    .fillMaxWidth(),
-                textAlign = TextAlign.Center
+                text=quantity.toString(),
+                modifier = Modifier.padding(horizontal = 16.dp),
+                style=MaterialTheme.typography.titleMedium
             )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Image(
-
-                painter = painterResource(item.imageResourceId),
-                contentDescription = stringResource(item.stringResourceId),
-                modifier = Modifier.fillMaxWidth().height(250.dp)
-                    .clip(RoundedCornerShape(16.dp)),
-                contentScale = ContentScale.Crop
-            )
-
-            Text(
-                text = "Price: $${item.price}",
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(top = 16.dp)
-            )
-
-            Text(
-                text = item.description,
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(top = 8.dp)
-            )
-
-Row(verticalAlignment = Alignment.CenterVertically){
-    Button(
-        onClick =  { if (quantity>1)quantity--},
-        modifier = Modifier.size(36.dp),
-        contentPadding = PaddingValues(0.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = Color(0xFFBA55D3))
-    )
-    {Text("-") }
-
-
-    Text(
-        text=quantity.toString(),
-        modifier = Modifier.padding(horizontal = 16.dp),
-        style=MaterialTheme.typography.titleMedium)
-
-
-    Button(
-        onClick = { quantity++ },
-        modifier = Modifier.size(36.dp),
-        contentPadding = PaddingValues(0.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = Color(0xFFBA55D3))
-    ) {
-        Text("+")}
-    }
-
-
-            Spacer(modifier = Modifier.weight(1f))
-
-            // Add to Cart Button
             Button(
-                onClick = { onAddToCart(item, quantity) },
-                modifier = Modifier.fillMaxWidth(),
+                onClick = { quantity++ },
+                modifier = Modifier.size(36.dp),
+                contentPadding = PaddingValues(0.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFFBA55D3),
-                )
-            ) {
-                Text("Add $quantity to Cart")
+                    containerColor = Color(0xFFBA55D3))
+            )
+            {
+                Text("+")
             }
         }
 
+        Spacer(modifier = Modifier.weight(1f))
+
+        // Add to Cart Button
+        Button(
+            onClick = { onAddToCart(item, quantity) },
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFFBA55D3),
+            )
+        )
+        {
+            Text("Add $quantity to Cart")
+        }
     }
+
+}
 
 @Composable
 fun CheckoutScreen(cartItems:List<Items>, navController: NavHostController){
@@ -701,10 +767,10 @@ fun CheckoutScreen(cartItems:List<Items>, navController: NavHostController){
         Text("Delivery Option", style = MaterialTheme.typography.titleMedium)
         deliveryOptions.forEach { option ->
             Row(verticalAlignment = Alignment.CenterVertically) {
-                androidx.compose.material3.RadioButton(
+                RadioButton(
                     selected = deliveryOption == option,
                     onClick = { deliveryOption = option },
-                    colors = androidx.compose.material3.RadioButtonDefaults.colors(selectedColor = Color(0xFFBA55D3))
+                    colors = RadioButtonDefaults.colors(selectedColor = Color(0xFFBA55D3))
                 )
                 Text(option, modifier = Modifier.padding(start = 8.dp))
             }
@@ -766,12 +832,17 @@ fun OrderConfirmationScreen(navController: NavHostController) {
     }
 }
 
+//Login screen
 @Composable
-    fun LoginScreen(onLoginSuccess: () ->Unit){
+fun LoginScreen(onLoginSuccess: () ->Unit, onSignUpClick: () -> Unit){
 
-        //variables to hold user input
-        var email by remember { mutableStateOf("")}
-        var password by remember { mutableStateOf("") }
+    //variables to hold user input
+    var email by remember { mutableStateOf("")}
+    var password by remember { mutableStateOf("") }
+    val auth = remember { FirebaseAuth.getInstance() }
+    var error by rememberSaveable { mutableStateOf<String?>(null) }
+
+
 
 
     //main layout
@@ -806,16 +877,190 @@ fun OrderConfirmationScreen(navController: NavHostController) {
         )
         Spacer(Modifier.height(16.dp))
 
+        Row {
+            Text(text = "Don't have an account? ")
+
+            Text(
+                text = "Sign up",
+                color = MaterialTheme.colorScheme.primary,
+                textDecoration = TextDecoration.Underline,
+                modifier = Modifier.clickable {
+                    onSignUpClick()
+                }
+            )
+        }
+
+
+        Spacer(Modifier.height(16.dp))
+
         Button(
-            onClick = { onLoginSuccess() },
+//            onClick = { onLoginSuccess() },
+//            modifier = Modifier.fillMaxWidth(),
+//            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFBA55D3))
+
+            onClick = {
+                error = null
+                auth.signInWithEmailAndPassword(email.trim(), password)
+                    .addOnCompleteListener { task ->
+                        if (task.isSuccessful) {
+                            onLoginSuccess()
+                            Log.d("AUTH", "Login success")
+                        } else {
+                            error = task.exception?.localizedMessage
+                            Log.e("AUTH", "Sign Up failed", task.exception)
+                        }
+                    }
+            },
             modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFBA55D3))
+
         ) {
             Text("Continue")
+        }
+        error?.let {
+            Text(it, Modifier.background(Color.Red))
         }
     }
 }
 
+
+//sign up screen
+//SignUpScreen(
+//                onBackToLogin = { navController.popBackStack(), onSignInSuccess }
+//            )
+@Composable
+fun SignUpScreen(modifier: Modifier = Modifier,  onSignInSuccess: () -> Unit) {
+    var username by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var passwordConfirmation by remember { mutableStateOf("") }
+    var phone by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf("") }
+    // might not use
+    var card by remember { mutableStateOf("") }
+
+    val auth = remember { FirebaseAuth.getInstance() }
+    var error by rememberSaveable { mutableStateOf<String?>(null) }
+
+
+    fun validate(): String? {
+        if (username.isBlank()) return "Name required"
+        if (email.isBlank()) return "Email required"
+        if (phone.isBlank()) return "Phone required"
+        if (password.length < 6) return "Password must be 6+ characters"
+        if (password != passwordConfirmation) return "Passwords do not match"
+        return null
+    }
+
+    Column (
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.Center
+
+    ){
+
+        Text("Sign Up", style= MaterialTheme.typography.headlineSmall)
+
+        Spacer(Modifier.height(16.dp))
+
+        OutlinedTextField(
+            value=username,
+            onValueChange={username= it},
+            label={ Text("Enter name")},
+            modifier= Modifier.fillMaxWidth()
+        )
+
+        Spacer(Modifier.height(16.dp))
+
+        OutlinedTextField(
+            value=email,
+            onValueChange={email= it},
+            label={ Text("Enter email")},
+            modifier= Modifier.fillMaxWidth()
+        )
+
+        Spacer(Modifier.height(16.dp))
+
+        OutlinedTextField(
+            value=phone,
+            onValueChange={ newValue ->
+                phone= newValue.filter { it.isDigit()} },
+            label={ Text("Enter phone number(no spaces or dashed)")},
+            modifier= Modifier.fillMaxWidth()
+        )
+
+        Spacer(Modifier.height(16.dp))
+
+        OutlinedTextField(
+            value=password,
+            onValueChange={password= it},
+            label={ Text("Enter a password")},
+            modifier= Modifier.fillMaxWidth(),
+            //makes password blurry
+            //visualTransformation = PasswordVisualTransformation()
+        )
+
+        Spacer(Modifier.height(16.dp))
+
+        OutlinedTextField(
+            value=passwordConfirmation,
+            onValueChange={passwordConfirmation= it},
+            label={ Text("Confirm password")},
+            modifier= Modifier.fillMaxWidth()
+        )
+
+        Spacer(Modifier.height(16.dp))
+
+        //button would confirm signup then go to checkout
+//        Button(
+//            onClick = { onSignInSuccess() },
+//            modifier = Modifier.fillMaxWidth(),
+//            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFBA55D3))
+//        ) {
+//            Text("Confirm")
+//        }
+        Button(onClick = {
+            error = null
+            val validation = validate()
+            if (validation != null) {
+                error = validation
+                return@Button
+            }
+
+            auth.createUserWithEmailAndPassword(email.trim(), password)
+                .addOnCompleteListener { task ->
+                    if (task.isSuccessful) {
+                        onSignInSuccess()
+                        Log.e("AUTH", "Sign Up success")
+                    } else {
+                        error = task.exception?.localizedMessage
+                        Log.e("AUTH", "Sign Up failed", task.exception)
+                    }
+                }
+        },
+            modifier = Modifier.fillMaxWidth(),
+           colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFBA55D3))
+        ) {
+            Text("Confirm")
+        }
+//        Text(
+//            text = "Back to Login",
+//            modifier = Modifier.clickable { onBackToLogin() }
+//        )
+
+        //change this so error has red background
+        error?.let {
+            Text(it, Modifier.background(Color.Red))
+        }
+
+    }
+
+}
+
+
+
+
+//used to display categories on the homepage then goes to list of items in category
 @Composable
 fun CategoryMenuScreen(category: String, navController: NavHostController, onAddToCart: (Items) -> Unit) {
     val allItems = Datasource().loadItems()//loads items from data source
